@@ -1,333 +1,469 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    height: 100vh;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at top, #314e89 0%, #0b132b 45%, #03050c 100%);
-    color: white;
-    font-family: "Segoe UI", sans-serif;
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
 
-/* СНІГ */
+body{
+
+height:100vh;
+overflow:hidden;
+
+background:
+radial-gradient(circle at top,#385898,#090d1c);
+
+font-family:"Segoe UI",sans-serif;
+
+color:white;
+
+}
+
+
+/* Сніг */
 
 .snow::before,
-.snow::after {
+.snow::after{
 
-    content: "";
-    position: absolute;
+content:"";
 
-    top: -100px;
-    left: 0;
+position:absolute;
 
-    width: 100%;
-    height: 130%;
+top:-100px;
+left:0;
 
-    background-image:
-        radial-gradient(circle, white 5px, transparent 6px),
-        radial-gradient(circle, white 3px, transparent 4px),
-        radial-gradient(circle, white 7px, transparent 8px),
-        radial-gradient(circle, white 2px, transparent 3px);
-
-    background-size:
-        140px 140px,
-        90px 90px,
-        240px 240px,
-        60px 60px;
-
-    animation: snowfall 12s linear infinite;
-
-    opacity: 0.75;
-}
+width:100%;
+height:130%;
 
 
-.snow::after {
+background-image:
 
-    animation-duration: 25s;
-    opacity: 0.35;
-}
+radial-gradient(circle,#fff 5px,transparent 6px),
+radial-gradient(circle,#fff 3px,transparent 4px),
+radial-gradient(circle,#fff 7px,transparent 8px);
 
 
-@keyframes snowfall {
+background-size:
 
-    from {
-        transform: translateY(-100px);
-    }
+120px 120px,
+70px 70px,
+220px 220px;
 
-    to {
-        transform: translateY(500px);
-    }
+
+animation:snow 12s linear infinite;
+
+opacity:.8;
 
 }
 
 
-/* КОНТЕЙНЕР */
+.snow::after{
 
-.container {
-
-    height:100vh;
-
-    display:flex;
-    flex-direction:column;
-
-    justify-content:center;
-    align-items:center;
-
-    text-align:center;
-
-    position:relative;
-    z-index:2;
-}
-
-
-
-/* ЯЛИНКА */
-
-.tree {
-
-    position:relative;
-
-    width:260px;
-    height:300px;
-
-    margin-bottom:15px;
+animation-duration:25s;
+opacity:.35;
 
 }
 
 
-.star {
+@keyframes snow{
 
-    position:absolute;
-
-    top:-55px;
-
-    left:100px;
-
-    font-size:70px;
-
-    color:#fff5a8;
-
-    text-shadow:
-        0 0 10px white,
-        0 0 25px gold,
-        0 0 45px orange;
-
-    animation:star 2s infinite alternate;
-
+from{
+transform:translateY(-100px);
 }
 
-
-@keyframes star {
-
-    from {
-        transform:scale(1);
-    }
-
-    to {
-        transform:scale(1.15);
-    }
+to{
+transform:translateY(500px);
+}
 
 }
 
 
 
-.layer {
-
-    position:absolute;
-
-    left:50%;
-
-    transform:translateX(-50%);
-
-    background:
-        linear-gradient(#19a04b,#075d2b);
-
-    border-radius:50%;
-
-    box-shadow:
-        0 0 25px rgba(0,255,100,.4);
-
-}
+/* Центр */
 
 
+.container{
 
-.layer1 {
+height:100vh;
 
-    width:120px;
-    height:90px;
-    top:20px;
+display:flex;
+flex-direction:column;
 
-}
+justify-content:center;
+align-items:center;
 
+text-align:center;
 
-.layer2 {
-
-    width:180px;
-    height:120px;
-    top:85px;
-
-}
-
-
-.layer3 {
-
-    width:250px;
-    height:150px;
-    top:170px;
-
-}
-
-
-.trunk {
-
-    position:absolute;
-
-    bottom:0;
-
-    left:112px;
-
-    width:40px;
-
-    height:55px;
-
-    background:#704214;
+position:relative;
+z-index:2;
 
 }
 
 
 
-/* ТЕКСТ */
-
-h1 {
-
-    font-size:45px;
-
-    margin-bottom:15px;
-
-    text-shadow:0 0 20px white;
-
-}
+/* Ялинка */
 
 
-p {
+.tree{
 
-    font-size:22px;
+position:relative;
 
-    line-height:1.5;
-
-    margin-bottom:35px;
-
-    opacity:.9;
+width:280px;
+height:320px;
 
 }
 
 
+.star{
 
-/* ПОДАРУНОК */
+position:absolute;
 
-.gift {
+top:-55px;
+left:115px;
 
-    cursor:pointer;
+font-size:75px;
 
-    animation:float 2s infinite;
+color:#fff3a0;
 
-}
+text-shadow:
+0 0 10px white,
+0 0 30px gold,
+0 0 60px orange;
 
-
-.box {
-
-    position:relative;
-
-    width:140px;
-
-    height:120px;
-
-    filter:drop-shadow(0 0 20px rgba(255,0,0,.5));
+animation:star 1.5s infinite alternate;
 
 }
 
 
-.body {
+@keyframes star{
 
-    position:absolute;
+from{
+transform:scale(1);
+}
 
-    bottom:0;
-
-    width:140px;
-
-    height:95px;
-
-    background:#c1121f;
-
-    border-radius:8px;
+to{
+transform:scale(1.2);
+}
 
 }
 
 
-.lid {
+.layer{
 
-    position:absolute;
+position:absolute;
 
-    top:0;
+left:50%;
 
-    left:-5px;
+transform:translateX(-50%);
 
-    width:150px;
+background:linear-gradient(#1fb95c,#05632b);
 
-    height:30px;
+border-radius:50%;
 
-    background:#e63946;
-
-    border-radius:8px;
-
-}
-
-
-.ribbon {
-
-    position:absolute;
-
-    left:60px;
-
-    width:20px;
-
-    height:120px;
-
-    background:#ffd166;
+box-shadow:
+0 0 30px rgba(0,255,100,.4);
 
 }
 
 
+.layer1{
 
-@keyframes float {
+width:130px;
+height:100px;
 
-    0% {
-        transform:translateY(0);
-    }
+top:30px;
 
-    50% {
-        transform:translateY(-15px);
-    }
+}
 
-    100% {
-        transform:translateY(0);
-    }
+
+.layer2{
+
+width:190px;
+height:130px;
+
+top:100px;
+
+}
+
+
+.layer3{
+
+width:270px;
+height:160px;
+
+top:190px;
+
+}
+
+
+.trunk{
+
+position:absolute;
+
+bottom:0;
+
+left:120px;
+
+width:40px;
+height:60px;
+
+background:#704214;
 
 }
 
 
 
-span {
+/* кульки */
 
-    margin-top:20px;
 
-    font-size:18px;
+.ball{
 
-    opacity:.85;
+position:absolute;
+
+width:18px;
+height:18px;
+
+border-radius:50%;
+
+background:#ffdf00;
+
+box-shadow:0 0 15px gold;
+
+}
+
+
+.ball1{
+
+top:110px;
+left:100px;
+
+}
+
+.ball2{
+
+top:150px;
+right:90px;
+
+background:#ff4d6d;
+
+}
+
+
+.ball3{
+
+top:220px;
+left:70px;
+
+background:#4cc9f0;
+
+}
+
+
+.ball4{
+
+top:240px;
+right:70px;
+
+background:#ffd166;
+
+}
+
+
+
+/* гірлянда */
+
+
+.lights span{
+
+position:absolute;
+
+width:10px;
+height:10px;
+
+border-radius:50%;
+
+background:#fff;
+
+box-shadow:0 0 15px yellow;
+
+animation:blink 1s infinite alternate;
+
+}
+
+
+.lights span:nth-child(1){
+
+top:100px;
+left:130px;
+
+}
+
+.lights span:nth-child(2){
+
+top:150px;
+left:90px;
+
+animation-delay:.3s;
+
+}
+
+.lights span:nth-child(3){
+
+top:170px;
+right:90px;
+
+animation-delay:.6s;
+
+}
+
+.lights span:nth-child(4){
+
+top:220px;
+left:120px;
+
+animation-delay:.9s;
+
+}
+
+.lights span:nth-child(5){
+
+top:250px;
+right:120px;
+
+}
+
+
+@keyframes blink{
+
+from{
+opacity:.3;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+
+
+/* текст */
+
+
+h1{
+
+font-size:45px;
+
+margin-top:20px;
+
+text-shadow:
+0 0 20px white;
+
+}
+
+
+p{
+
+font-size:22px;
+
+line-height:1.5;
+
+margin:15px 0 35px;
+
+}
+
+
+
+/* подарунок */
+
+
+.gift{
+
+animation:float 2s infinite;
+
+cursor:pointer;
+
+}
+
+
+.box{
+
+position:relative;
+
+width:150px;
+height:120px;
+
+}
+
+
+.body{
+
+position:absolute;
+
+bottom:0;
+
+width:150px;
+height:95px;
+
+background:#c1121f;
+
+border-radius:8px;
+
+box-shadow:0 0 30px red;
+
+}
+
+
+.lid{
+
+position:absolute;
+
+top:0;
+
+left:-5px;
+
+width:160px;
+height:30px;
+
+background:#e63946;
+
+border-radius:8px;
+
+}
+
+
+.ribbon{
+
+position:absolute;
+
+left:65px;
+
+width:20px;
+height:120px;
+
+background:#ffd166;
+
+}
+
+
+@keyframes float{
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+}
+
+
+
+span{
+
+margin-top:20px;
+
+font-size:18px;
+
+opacity:.85;
 
 }
