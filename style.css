@@ -4,17 +4,17 @@
     box-sizing: border-box;
 }
 
-
 body {
     height: 100vh;
     overflow: hidden;
-    background: radial-gradient(circle at top, #243b55, #050816);
+    background:
+        radial-gradient(circle at top, #314e89 0%, #0b132b 45%, #03050c 100%);
     color: white;
     font-family: "Segoe UI", sans-serif;
 }
 
 
-/* Сніг */
+/* СНІГ */
 
 .snow::before,
 .snow::after {
@@ -22,53 +22,55 @@ body {
     content: "";
     position: absolute;
 
-    top: -50px;
+    top: -100px;
     left: 0;
 
     width: 100%;
-    height: 120%;
+    height: 130%;
 
     background-image:
-        radial-gradient(circle, white 2px, transparent 3px),
-        radial-gradient(circle, white 1px, transparent 2px),
-        radial-gradient(circle, white 3px, transparent 4px);
+        radial-gradient(circle, white 5px, transparent 6px),
+        radial-gradient(circle, white 3px, transparent 4px),
+        radial-gradient(circle, white 7px, transparent 8px),
+        radial-gradient(circle, white 2px, transparent 3px);
 
     background-size:
-        120px 120px,
-        70px 70px,
-        180px 180px;
+        140px 140px,
+        90px 90px,
+        240px 240px,
+        60px 60px;
 
-    animation: snow 12s linear infinite;
+    animation: snowfall 12s linear infinite;
 
-    opacity: .5;
+    opacity: 0.75;
 }
 
 
 .snow::after {
-    animation-duration: 20s;
-    opacity: .25;
+
+    animation-duration: 25s;
+    opacity: 0.35;
 }
 
 
-@keyframes snow {
+@keyframes snowfall {
 
     from {
-        transform: translateY(0);
+        transform: translateY(-100px);
     }
 
     to {
-        transform: translateY(300px);
+        transform: translateY(500px);
     }
 
 }
 
 
-
-/* Центр */
+/* КОНТЕЙНЕР */
 
 .container {
 
-    height: 100vh;
+    height:100vh;
 
     display:flex;
     flex-direction:column;
@@ -84,44 +86,50 @@ body {
 
 
 
-/* Ялинка */
-
+/* ЯЛИНКА */
 
 .tree {
 
     position:relative;
 
-    width:230px;
-    height:260px;
+    width:260px;
+    height:300px;
 
-    margin-bottom:20px;
+    margin-bottom:15px;
 
 }
 
 
 .star {
 
-    font-size:45px;
-
     position:absolute;
 
-    top:-35px;
+    top:-55px;
 
-    left:90px;
+    left:100px;
 
-    animation: starGlow 2s infinite alternate;
+    font-size:70px;
+
+    color:#fff5a8;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 25px gold,
+        0 0 45px orange;
+
+    animation:star 2s infinite alternate;
 
 }
 
 
-@keyframes starGlow {
+@keyframes star {
 
     from {
-        filter:drop-shadow(0 0 5px gold);
+        transform:scale(1);
     }
 
     to {
-        filter:drop-shadow(0 0 25px yellow);
+        transform:scale(1.15);
     }
 
 }
@@ -136,20 +144,22 @@ body {
 
     transform:translateX(-50%);
 
-    background:#0b8f3c;
+    background:
+        linear-gradient(#19a04b,#075d2b);
 
     border-radius:50%;
 
-    filter:drop-shadow(0 0 15px #0f0);
+    box-shadow:
+        0 0 25px rgba(0,255,100,.4);
 
 }
+
 
 
 .layer1 {
 
     width:120px;
     height:90px;
-
     top:20px;
 
 }
@@ -157,20 +167,18 @@ body {
 
 .layer2 {
 
-    width:170px;
-    height:110px;
-
-    top:80px;
+    width:180px;
+    height:120px;
+    top:85px;
 
 }
 
 
 .layer3 {
 
-    width:220px;
-    height:130px;
-
-    top:150px;
+    width:250px;
+    height:150px;
+    top:170px;
 
 }
 
@@ -179,32 +187,31 @@ body {
 
     position:absolute;
 
-    width:35px;
-    height:45px;
-
-    background:#75420e;
-
     bottom:0;
 
-    left:98px;
+    left:112px;
+
+    width:40px;
+
+    height:55px;
+
+    background:#704214;
 
 }
 
 
 
-/* Текст */
-
+/* ТЕКСТ */
 
 h1 {
 
-    font-size:42px;
+    font-size:45px;
 
     margin-bottom:15px;
 
-    animation:appear 2s;
+    text-shadow:0 0 20px white;
 
 }
-
 
 
 p {
@@ -213,32 +220,15 @@ p {
 
     line-height:1.5;
 
-    opacity:.9;
-
     margin-bottom:35px;
 
-}
-
-
-
-@keyframes appear {
-
-    from {
-        opacity:0;
-        transform:translateY(20px);
-    }
-
-    to {
-        opacity:1;
-        transform:translateY(0);
-    }
+    opacity:.9;
 
 }
 
 
 
-/* Подарунок */
-
+/* ПОДАРУНОК */
 
 .gift {
 
@@ -249,17 +239,17 @@ p {
 }
 
 
-
 .box {
 
     position:relative;
 
-    width:120px;
+    width:140px;
 
-    height:100px;
+    height:120px;
+
+    filter:drop-shadow(0 0 20px rgba(255,0,0,.5));
 
 }
-
 
 
 .body {
@@ -268,16 +258,15 @@ p {
 
     bottom:0;
 
-    width:120px;
+    width:140px;
 
-    height:80px;
+    height:95px;
 
-    background:#d62828;
+    background:#c1121f;
 
-    border-radius:5px;
+    border-radius:8px;
 
 }
-
 
 
 .lid {
@@ -286,29 +275,28 @@ p {
 
     top:0;
 
-    width:130px;
-
-    height:25px;
-
     left:-5px;
 
-    background:#ff4040;
+    width:150px;
 
-    border-radius:5px;
+    height:30px;
+
+    background:#e63946;
+
+    border-radius:8px;
 
 }
-
 
 
 .ribbon {
 
     position:absolute;
 
-    left:52px;
+    left:60px;
 
-    width:18px;
+    width:20px;
 
-    height:100px;
+    height:120px;
 
     background:#ffd166;
 
@@ -340,6 +328,6 @@ span {
 
     font-size:18px;
 
-    opacity:.8;
+    opacity:.85;
 
 }
