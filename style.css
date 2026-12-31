@@ -1,1 +1,145 @@
-style
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #23395d, #050816);
+    color: white;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Основний блок */
+
+.container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Сніг */
+
+.snow::before,
+.snow::after {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background-image:
+        radial-gradient(circle, white 2px, transparent 3px),
+        radial-gradient(circle, white 1px, transparent 2px),
+        radial-gradient(circle, white 3px, transparent 4px);
+
+    background-size:
+        120px 120px,
+        80px 80px,
+        200px 200px;
+
+    animation: snow 12s linear infinite;
+    opacity: 0.6;
+}
+
+.snow::after {
+    animation-duration: 20s;
+    opacity: 0.3;
+}
+
+
+@keyframes snow {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(200px);
+    }
+}
+
+
+/* Ялинка */
+
+.tree {
+    font-size: 120px;
+    animation: glow 2s infinite alternate;
+    margin-bottom: 20px;
+}
+
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 5px #fff);
+    }
+
+    to {
+        filter: drop-shadow(0 0 25px gold);
+    }
+}
+
+
+/* Текст */
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+
+p {
+    font-size: 22px;
+    line-height: 1.5;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+
+/* Подарунок */
+
+.gift {
+    font-size: 90px;
+    cursor: pointer;
+    animation: giftMove 2s infinite;
+    transition: 0.3s;
+}
+
+
+.gift:hover {
+    transform: scale(1.2);
+}
+
+
+@keyframes giftMove {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Напис */
+
+span {
+    margin-top: 20px;
+    font-size: 18px;
+    opacity: 0.8;
+}
